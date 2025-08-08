@@ -124,7 +124,7 @@ These are BSTs that automatically keep their height small (balanced) during inse
 
 *   **Real-World Scenario:** The `std::map` in C++ or `TreeMap` in Java are often implemented using Red-Black Trees. They are used in CPU scheduling, memory management, and database systems where performance guarantees are crucial.
 
-*   **Pseudocode (Conceptual - Rotations are key):**
+*   **Pseudocode (Conceptual - Rotations are key):
     The pseudocode for AVL or Red-Black trees is complex due to the balancing logic (rotations). The key idea is:
 
     ```
@@ -192,4 +192,47 @@ A Heap is a complete binary tree where each node is smaller (Min-Heap) or larger
       while currentIndex > 0 and heap[currentIndex] < heap[parent(currentIndex)]:
         swap(heap[currentIndex], heap[parent(currentIndex)])
         currentIndex = parent(currentIndex)
+    ```
+
+---
+
+## 6. Backtracking for Generating Subsets/Combinations
+
+Backtracking is a powerful algorithmic technique for solving problems recursively by trying to build a solution incrementally. It explores all possible candidates and abandons a path ("backtracks") as soon as it determines that the path cannot lead to a valid solution. The search for solutions can be visualized as a state-space tree, which is explored using DFS.
+
+*   **When to Use:**
+    *   Generating all possible subsets or combinations of a set.
+    *   Finding all unique permutations of a collection.
+    *   Solving constraint satisfaction problems like Sudoku, N-Queens, or crossword puzzles.
+    *   When you need to perform an exhaustive search, but with intelligent pruning of branches that won't satisfy the problem's constraints.
+
+*   **Real-World Scenario:** A "build your own" product configurator on a website (e.g., a pizza delivery site). You have a set of available toppings (the set), and the system needs to generate all possible combinations of toppings a customer could choose (the subsets). Another example is a financial model calculating all possible portfolios of assets that meet a certain budget and risk tolerance.
+
+*   **Pseudocode (Generating all subsets):
+
+    ```
+    function findSubsets(input_set):
+      allSubsets = []
+      currentSubset = []
+      // Start the backtracking process from the first element
+      backtrack(0, input_set, currentSubset, allSubsets)
+      return allSubsets
+
+    function backtrack(startIndex, input_set, currentSubset, allSubsets):
+      // 1. Add the current combination to the list of all subsets.
+      //    A copy is made because currentSubset will be modified later.
+      allSubsets.add(copy(currentSubset))
+
+      // 2. Iterate through the input_set to build new combinations.
+      for i from startIndex to input_set.length - 1:
+        // a. Include the element input_set[i] in the current combination.
+        currentSubset.add(input_set[i])
+
+        // b. Recurse: Explore further with the next element.
+        //    We pass `i + 1` to ensure elements are not reused in the same combination.
+        backtrack(i + 1, input_set, currentSubset, allSubsets)
+
+        // c. Backtrack: Remove the element to explore paths without it.
+        //    This is the crucial step that allows us to explore all possibilities.
+        currentSubset.removeLast()
     ```

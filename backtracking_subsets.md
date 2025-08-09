@@ -1,4 +1,3 @@
-
 # Backtracking Explained with String Subsets
 
 Backtracking is a powerful algorithm for finding all possible solutions to a problem. It works by building a solution step-by-step. If a step leads to a dead end, it goes back (backtracks) and tries a different step.
@@ -49,3 +48,39 @@ This tree structure perfectly illustrates the backtracking process:
 
 *   **Exploring:** Moving down the tree is like exploring a potential solution.
 *   **Backtracking:** When we reach a leaf, we have a complete subset. To find the next subset, we "backtrack" up the tree to the last decision point and take the other branch.
+
+## Pseudocode for Subset Generation
+
+Here is a generic pseudocode for the backtracking algorithm to find all subsets of a given set (or characters of a string).
+
+```
+function find_subsets(input_set, current_index, current_subset):
+
+  // Base case: when we have considered all elements
+  if current_index == length(input_set):
+    print(current_subset)
+    return
+
+  // Decision 1: Exclude the element at current_index
+  find_subsets(input_set, current_index + 1, current_subset)
+
+  // Decision 2: Include the element at current_index
+  find_subsets(input_set, current_index + 1, current_subset + input_set[current_index])
+
+// Initial call
+find_subsets(input_set, 0, "")
+```
+
+### Explanation of the Pseudocode:
+
+*   `input_set`: The original set of items (e.g., the characters of "abc").
+*   `current_index`: The index of the element we are currently considering.
+*   `current_subset`: The subset we have built so far.
+
+1.  **Base Case:** The recursion stops when `current_index` goes past the last element. At this point, `current_subset` is a complete subset, and we print it.
+
+2.  **Recursive Step (The Two Decisions):**
+    *   **Exclude:** We first make a recursive call *without* adding the current element to our subset. This corresponds to the right branches in our decision tree.
+    *   **Include:** Then, we make another recursive call, this time *adding* the current element. This corresponds to the left branches.
+
+This "include/exclude" pattern is the core of the backtracking logic for subset problems. By exploring both possibilities at each step, we guarantee that we will generate every single possible subset.
